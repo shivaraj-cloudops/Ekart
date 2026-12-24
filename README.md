@@ -62,4 +62,4 @@ Restored public fork of [Ekart](https://github.com/shivarajkonnur45/Ekart). Orig
 
 ---
 
-[Repository directory and engineering profile](https://github.com/shivarajknr1997-hub)
+[Repository directory and engineering profile](https://github.com/shivaraj-cloudops)
