@@ -1,167 +1,63 @@
-# Spring Boot Shopping Cart Web App
+# Ekart — Spring Boot Shopping Cart
 
-## About
+![Type: Legacy full-stack demo](https://img.shields.io/badge/Type-Legacy%20full--stack%20demo-305B82?style=flat-square) ![Stack: Java](https://img.shields.io/badge/Stack-Java-475569?style=flat-square) ![Stack: Spring Boot](https://img.shields.io/badge/Stack-Spring%20Boot-475569?style=flat-square) ![Stack: Thymeleaf](https://img.shields.io/badge/Stack-Thymeleaf-475569?style=flat-square) ![Stack: H2](https://img.shields.io/badge/Stack-H2-475569?style=flat-square) ![Stack: Docker](https://img.shields.io/badge/Stack-Docker-475569?style=flat-square) ![Stack: Kubernetes](https://img.shields.io/badge/Stack-Kubernetes-475569?style=flat-square)
 
-This is a demo project for practicing Spring + Thymeleaf. The idea was to build some basic shopping cart web app.
+> A shopping-cart demo with registration/login, product browsing, session-based cart and transactional checkout. Uses Spring Boot 1.5.3, Spring Security, JPA, Thymeleaf and an in-memory H2 database.
 
-It was made using **Spring Boot**, **Spring Security**, **Thymeleaf**, **Spring Data JPA**, **Spring Data REST and Docker**. 
-Database is in memory **H2**.
+## Why this repository exists
 
-There is a login and registration functionality included.
+Demonstrates how a Java web app, persistent-domain model, container packaging and Kubernetes exposure fit together in a deployment lifecycle.
 
-Users can shop for products. Each user has his own shopping cart (session functionality).
-Checkout is transactional.
+## Architecture / workflow
 
-## Configuration
-
-### Configuration Files
-
-Folder **src/resources/** contains config files for **shopping-cart** Spring Boot application.
-
-* **src/resources/application.properties** - main configuration file. Here it is possible to change admin username/password,
-as well as change the port number.
-
-## How to run
-
-There are several ways to run the application. You can run it from the command line with included Maven Wrapper, Maven or Docker. 
-
-Once the app starts, go to the web browser and visit `http://localhost:8070/home`
-
-Admin username: **admin**
-
-Admin password: **admin**
-
-User username: **user**
-
-User password: **password**
-
-### Maven Wrapper
-
-#### Using the Maven Plugin
-
-Go to the root folder of the application and type:
-```bash
-$ chmod +x scripts/mvnw
-$ scripts/mvnw spring-boot:run
+```mermaid
+flowchart LR
+    A[Browser] --> B[Spring Boot and Thymeleaf]
+    B --> C[Service and JPA]
+    C --> D[H2]
+    E[Maven build] --> F[Docker image]
+    F --> G[Kubernetes Service and Deployment]
 ```
 
-#### Using Executable Jar
+## Technology stack
 
-Or you can build the JAR file with 
-```bash
-$ scripts/mvnw clean package
-``` 
+- Java
+- Spring Boot
+- Thymeleaf
+- H2
+- Docker
+- Kubernetes
 
-Then you can run the JAR file:
+## Repository guide
+
+| File or directory | What it contains |
+| :--- | :--- |
+| [`src`](src) | Application source |
+| [`pom.xml`](pom.xml) | Maven build |
+| [`docker/Dockerfile`](docker/Dockerfile) | Container recipe |
+| [`scripts`](scripts) | Helper scripts |
+| [`deploymentservice.yml`](deploymentservice.yml) | Kubernetes deployment and service |
+| [`LICENSE`](LICENSE) | Original license |
+
+## Getting started
+
+Use a compatible Java 8/Maven environment for this historical project. Review application settings and change all example credentials before running.
+
 ```bash
-$ java -jar target/shopping-cart-0.0.1-SNAPSHOT.jar
+mvn clean package
+mvn spring-boot:run
 ```
 
-### Maven
+The existing app configuration documents port 8070; open `http://localhost:8070/home` after a successful start. For Kubernetes, review `deploymentservice.yml`, replace its preconfigured image with an image you built and control, and test in an isolated namespace.
 
-Open a terminal and run the following commands to ensure that you have valid versions of Java and Maven installed:
+## Status & limitations
 
-```bash
-$ java -version
-java version "1.8.0_102"
-Java(TM) SE Runtime Environment (build 1.8.0_102-b14)
-Java HotSpot(TM) 64-Bit Server VM (build 25.102-b14, mixed mode)
-```
+Demo-only, not production-ready. Framework dependencies are old. Verify the build, security configuration and container image before exposing the app.
 
-```bash
-$ mvn -v
-Apache Maven 3.3.9 (bb52d8502b132ec0a5a3f4c09453c07478323dc5; 2015-11-10T16:41:47+00:00)
-Maven home: /usr/local/Cellar/maven/3.3.9/libexec
-Java version: 1.8.0_102, vendor: Oracle Corporation
-```
+## Attribution
 
-#### Using the Maven Plugin
+Restored public fork of [Ekart](https://github.com/shivarajkonnur45/Ekart). Original commit history, upstream contributors, and any existing license remain intact. This README summarizes the checked-out materials; it does not claim sole authorship or production deployment.
 
-The Spring Boot Maven plugin includes a run goal that can be used to quickly compile and run your application. 
-Applications run in an exploded form, as they do in your IDE. 
-The following example shows a typical Maven command to run a Spring Boot application:
- 
-```bash
-$ mvn spring-boot:run
-``` 
+---
 
-#### Using Executable Jar
-
-To create an executable jar run:
-
-```bash
-$ mvn clean package
-``` 
-
-To run that application, use the java -jar command, as follows:
-
-```bash
-$ java -jar target/shopping-cart-0.0.1-SNAPSHOT.jar
-```
-
-To exit the application, press **ctrl-c**.
-
-### Docker
-
-It is possible to run **shopping-cart** using Docker:
-
-Build Docker image:
-```bash
-$ mvn clean package
-$ docker build -t shopping-cart:dev -f docker/Dockerfile .
-```
-
-Run Docker container:
-```bash
-$ docker run --rm -i -p 8070:8070 \
-      --name shopping-cart \
-      shopping-cart:dev
-```
-
-##### Helper script
-
-It is possible to run all of the above with helper script:
-
-```bash
-$ chmod +x scripts/run_docker.sh
-$ scripts/run_docker.sh
-```
-
-## Docker 
-
-Folder **docker** contains:
-
-* **docker/shopping-cart/Dockerfile** - Docker build file for executing shopping-cart Docker image. 
-Instructions to build artifacts, copy build artifacts to docker image and then run app on proper port with proper configuration file.
-
-## Util Scripts
-
-* **scripts/run_docker.sh.sh** - util script for running shopping-cart Docker container using **docker/Dockerfile**
-
-## Tests
-
-Tests can be run by executing following command from the root of the project:
-
-```bash
-$ mvn test
-```
-
-## Helper Tools
-
-### HAL REST Browser
-
-Go to the web browser and visit `http://localhost:8070/`
-
-You will need to be authenticated to be able to see this page.
-
-### H2 Database web interface
-
-Go to the web browser and visit `http://localhost:8070/h2-console`
-
-In field **JDBC URL** put 
-```
-jdbc:h2:mem:shopping_cart_db
-```
-
-In `/src/main/resources/application.properties` file it is possible to change both
-web interface url path, as well as the datasource url.
+[Repository directory and engineering profile](https://github.com/shivarajknr1997-hub)
