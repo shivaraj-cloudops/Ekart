@@ -41,10 +41,12 @@ flowchart LR
 
 ## Getting started
 
-Use a compatible Java 8/Maven environment for this historical project. Review application settings and change all example credentials before running.
+Use a compatible Java 8/Maven environment for this historical project. Set an admin password for your own local test environment. Never commit the password or expose this legacy demo to the internet.
 
 ```bash
-mvn clean package
+read -rsp 'Local admin password: ' SHOPPING_CART_ADMIN_PASSWORD; echo
+export SHOPPING_CART_ADMIN_PASSWORD
+mvn -B clean package
 mvn spring-boot:run
 ```
 
